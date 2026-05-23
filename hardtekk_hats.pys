@@ -1,0 +1,21 @@
+# name=Hardtekk Hi-Hats
+# author=Jules AI (Gemma 4)
+# description=High energy 1/8th note hats
+
+import fl_score as score
+
+def create_pattern():
+    score.clear()
+    ppq = 96
+
+    # 8 hats per bar
+    for i in range(8):
+        note = score.Note()
+        note.number = 42 # F#3 (standard closed hat)
+        note.time = i * (ppq // 2)
+        note.length = ppq // 8
+        # Add some swing/humanization by varying velocity
+        note.velocity = 0.7 if i % 2 == 0 else 0.9
+        score.addNote(note)
+
+create_pattern()

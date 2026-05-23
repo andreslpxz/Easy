@@ -1,0 +1,20 @@
+# name=Hardtekk Kick Generator
+# author=Jules AI (Gemma 4)
+# description=Creates a standard Hardtekk 4-on-the-floor kick pattern
+
+import fl_score as score
+
+def create_pattern():
+    score.clear()
+    ppq = 96 # Standard FL PPQ
+
+    # 4 beats, 1 bar
+    for i in range(4):
+        note = score.Note()
+        note.number = 36 # C3 (standard kick note)
+        note.time = i * ppq
+        note.length = ppq // 2
+        note.velocity = 0.9
+        score.addNote(note)
+
+create_pattern()
