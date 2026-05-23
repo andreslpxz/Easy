@@ -1,0 +1,20 @@
+# name=Jumpstyle Offbeat Bass
+# author=Jules AI (Gemma 4)
+# description=Creates offbeat bass notes for Jumpstyle
+
+import fl_score as score
+
+def create_pattern():
+    score.clear()
+    ppq = 96
+
+    # Offbeats: half-beat offset
+    for i in range(4):
+        note = score.Note()
+        note.number = 36 # Often same as kick or an octave higher
+        note.time = (i * ppq) + (ppq // 2)
+        note.length = ppq // 4
+        note.velocity = 0.8
+        score.addNote(note)
+
+create_pattern()
